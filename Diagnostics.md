@@ -1,5 +1,5 @@
-<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=3a333fa075223d68fd13021300e80cc8f3851a5a -->
-> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `3a333fa`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
+<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=8db7e22abb966ad22e1935bf6eae9d494b31147e -->
+> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `8db7e22`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
 
 # Diagnosing a misbehaving Window 2
 
@@ -96,9 +96,13 @@ a write, so it is opt-in. Nothing else is written without `--led-write` or
 ### Comparing a broken unit against a working one
 
 ```sh
-python3 tools/atmoph_diag.py --normalize dump --max 2 --out dumps
-diff dumps/*.txt
+python3 tools/atmoph_diag.py --normalize dump --max 2 --out .work/dumps
+diff .work/dumps/*.txt
 ```
+
+`.work/` is git-ignored, which is where dumps belong: they carry device
+identifiers even after normalization masks them from the report body, because
+the filename is derived from the real device UUID.
 
 `--normalize` masks everything that necessarily differs between two units or
 two runs: the rotating address, signal strength, timestamps, the negotiated
