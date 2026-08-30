@@ -1,5 +1,5 @@
-<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=a6f080f699e3adc9b90f6b0fef5945737a10d3b0 -->
-> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `a6f080f`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
+<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=3a333fa075223d68fd13021300e80cc8f3851a5a -->
+> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `3a333fa`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
 
 # Diagnosing a misbehaving Window 2
 
@@ -338,9 +338,9 @@ uv run --no-project --with bleak -- python tools/selftest.py
 
 It covers value rendering, the quick-settings description, all six LED
 verdicts, both gate settings, every write-echo outcome, JSON reassembly across
-notifications, report normalization, filename derivation, and the ADB handshake
-against a real socket serving synthetic CNXN, AUTH, non-ADB, and silent
-replies.
+notifications, report normalization, filename derivation, MTU reporting, and
+the ADB handshake against a real socket serving synthetic CNXN, AUTH, non-ADB,
+and silent replies.
 
 What it does not cover, because it cannot without hardware: the BLE scan, the
 connect, and the real GATT enumeration. Those paths are written and unrun.
