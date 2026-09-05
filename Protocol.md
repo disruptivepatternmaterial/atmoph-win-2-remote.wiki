@@ -1,5 +1,5 @@
-<!-- wiki-sync: source=docs/PROTOCOL.md commit=34b38b411beb6e37af6d456f6e04fab4a7a8cf09 -->
-> **Generated page — do not edit here.** The source of truth is [`docs/PROTOCOL.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/PROTOCOL.md) in the repo, at commit `34b38b4`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
+<!-- wiki-sync: source=docs/PROTOCOL.md commit=61a84a9ae0e93e41748d838be74c5bcc4897eb51 -->
+> **Generated page — do not edit here.** The source of truth is [`docs/PROTOCOL.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/PROTOCOL.md) in the repo, at commit `61a84a9`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
 
 # Atmoph Window 2 BLE protocol
 
@@ -213,7 +213,13 @@ It **does not request an MTU**. The app asks for 128 explicitly because the
 Android BLE API expects it to; a bleak client cannot portably, since BlueZ and
 CoreBluetooth negotiate on the host's behalf. Nothing may therefore assume a
 payload size: a notification can be split at any byte, including the middle of
-a character, which is why the JSON reader decodes incrementally.
+a character. Both readers therefore decode incrementally — the quick-settings
+one, and the view title and location, which are the characteristics Atmoph
+fills with Japanese. A character arriving in two halves raises on both of them
+if each packet is decoded on its own, so the incomplete tail is held until the
+rest of it turns up. A long ASCII value split in two is not recoverable and
+nothing pretends otherwise: the payload carries no length and no terminator,
+so two halves cannot be told apart from two values.
 
 It **subscribes before reading**, reversing steps 3 and 4, so a notification
 that fires while the initial reads are in flight is delivered rather than
