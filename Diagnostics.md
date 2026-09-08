@@ -1,5 +1,5 @@
-<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=c808624fb30041fa816a7efd4869206892cfa458 -->
-> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `c808624`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
+<!-- wiki-sync: source=docs/DIAGNOSTICS.md commit=623e6afe753f738933621da654389ce19bb34e4f -->
+> **Generated page — do not edit here.** The source of truth is [`docs/DIAGNOSTICS.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/DIAGNOSTICS.md) in the repo, at commit `623e6af`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
 
 # Diagnosing a misbehaving Window 2
 
@@ -359,11 +359,12 @@ hardware addresses, and serial numbers out of issue text.
 
 ## Verification status of the tools themselves
 
-`tools/selftest.py` verifies both tools offline, against a fake window and a
-fake adbd rather than against hardware:
+`tests/tools/` verifies both tools offline, against a fake window and a fake
+adbd rather than against hardware. It is part of the fast suite, so CI runs it
+on every push and pull request:
 
 ```sh
-uv run --no-project --with bleak -- python tools/selftest.py
+pytest -q tests/tools
 ```
 
 It covers value rendering, the quick-settings description, all six LED
