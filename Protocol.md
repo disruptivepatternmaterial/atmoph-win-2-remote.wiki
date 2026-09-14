@@ -1,5 +1,5 @@
-<!-- wiki-sync: source=docs/PROTOCOL.md commit=61a84a9ae0e93e41748d838be74c5bcc4897eb51 -->
-> **Generated page — do not edit here.** The source of truth is [`docs/PROTOCOL.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/PROTOCOL.md) in the repo, at commit `61a84a9`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
+<!-- wiki-sync: source=docs/PROTOCOL.md commit=c53f14623861fc073992ba3a9c69f42b4e184dd6 -->
+> **Generated page — do not edit here.** The source of truth is [`docs/PROTOCOL.md`](https://github.com/disruptivepatternmaterial/atmoph-win-2-remote/blob/main/docs/PROTOCOL.md) in the repo, at commit `c53f146`. Edits made in the wiki are overwritten by the next publish, and a wiki page cannot be reviewed in the same diff as the code it describes.
 
 # Atmoph Window 2 BLE protocol
 
@@ -78,6 +78,15 @@ and then never replaced — a window answering with a different UUID is a
 different window, and following it would orphan the history of the one the
 entry was set up for. The switch is a registry migration, so entity ids and
 their history survive it. See `custom_components/atmoph_window/identity.py`.
+
+A window that reports **no** UUID is treated differently from one that
+reports the wrong one. A mismatch is refused before anything is written,
+because a different window answering the same name is exactly what the check
+exists to catch. An absent UUID is allowed through with a warning, because
+refusing it would be permanent — the stored identity never changes, so a
+window that stopped reporting one would fail every retry and the entry would
+never load again — and because it is weak evidence anyway: a genuinely
+different window answers with its own UUID rather than with nothing.
 
 ## GATT map
 
